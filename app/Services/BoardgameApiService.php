@@ -10,7 +10,7 @@ class BoardgameApiService
 
     public function __construct()
     {
-        $this->apiUrl = env('BOARDGAME_API_URL');
+        $this->apiUrl = env('BOARDGAME_API_URL'); // Utilise la variable d'environnement
     }
 
     public function getAllGames()
