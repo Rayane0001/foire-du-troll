@@ -24,4 +24,19 @@ class BoardgameController extends Controller
         $game = $this->apiService->getGame($id);
         return view('boardgames.show', compact('game'));
     }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'category' => 'required|string|max:255',
+        ]);
+
+        // Utilise l'API ou la base de données pour enregistrer le jeu
+        // Par exemple, avec l'API :
+        $game = $this->apiService->createGame($data);
+
+        // Rediriger vers la liste des jeux après la création
+        return redirect()->route('games.index')->with('success', 'Jeu ajouté avec succès!');
+    }
 }
