@@ -7,12 +7,13 @@ Nous avons l'habitude de travailler ensemble !!
 
 ## Membres du projet
 
-| les foireux trolleur | rôles           |
-+----------------------+-----------------+
-| @samuel_tittelein    | Chef de projet  |
-| @theo_delaude        | SCRUM maser     |
-| @clement_goustiaux   | développer      |
-| @rayane_rousseau     | développer      |
+Les foireux trolleur       | Rôles  
+-------------------------- | -----------------  
+@samuel_tittelein         | Chef de projet  
+@theo_delaude             | SCRUM master  
+@clement_goustiaux        | Développeur  
+@rayane_rousseau          | Développeur  
+
 
 ## Methodes de travail
 
