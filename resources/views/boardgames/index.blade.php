@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts')
 
 @section('content')
     <div class="container mx-auto my-6">
@@ -12,9 +12,10 @@
 
         <!-- Liste des jeux -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
             @foreach ($games as $game)
                 <div class="bg-white p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-105">
-                    <img src="{{ $game->image_url }}" alt="Image de {{ $game->name }}" class="h-48 w-full object-cover rounded-lg mb-4">
+                    <img src="{{ $game['image'] }}" alt="Image de {{ $game['name'] }}" class="h-48 w-full object-cover rounded-lg mb-4">
                     <h2 class="text-2xl font-semibold text-blue-600">{{ $game['name'] }}</h2>
                     <p class="mt-2 text-gray-600">{{ $game['category'] }}</p>
                     <div class="mt-4 flex justify-between items-center">
