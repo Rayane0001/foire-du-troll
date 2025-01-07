@@ -50,6 +50,9 @@
             <div class="mb-4">
                 <label for="image" class="block text-lg font-medium text-gray-700">Image</label>
                 <input type="file" name="image" id="image" class="w-full px-4 py-2 mt-2 border border-gray-300 rounded-lg">
+                <small class="text-gray-500">
+                    Si aucune image n'est téléchargée, une image par défaut sera utilisée.
+                </small>
             </div>
 
             <div class="mb-4">
