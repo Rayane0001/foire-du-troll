@@ -47,28 +47,26 @@ class BoardgameController extends Controller
             'price' => 'nullable|numeric|min:0',
             'number_gamer' => 'nullable|integer|min:1',
             'playing_time' => 'nullable|integer|min:1',
-            'complexity' => 'nullable|numeric|min:1|max:5',
+            'complexity' => 'nullable|numeric|min:1|max:4', // Limite fixée à 4
             'published_date' => 'nullable|date',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'video' => 'nullable|file|mimes:mp4,mov,avi|max:20480',
+        ], [
+            'complexity.max' => 'La complexité doit être inférieure ou égale à 4.', // Message personnalisé
         ]);
 
-        // Vérification de la complexité
-        if ($request->complexity > 4.5) {
-            return redirect()->back()->withErrors(['complexity' => 'La complexité est trop élevée. Veuillez choisir une valeur inférieure ou égale à 4.5.']);
-        }
-
-        // Traitement de l'image
+        // Gestion des fichiers
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('images', 'public');
+            $data['image'] = 'storage/' . $request->file('image')->store('images', 'public');
+        } else {
+            $data['image'] = 'images/No_Images.gif';
         }
 
-        // Traitement de la vidéo
         if ($request->hasFile('video')) {
-            $data['video'] = $request->file('video')->store('videos', 'public');
+            $data['video'] = 'storage/' . $request->file('video')->store('videos', 'public');
         }
 
-        // Envoi des données via le service API
+        // Envoi des données via l'API
         $game = $this->apiService->createGame($data);
 
         if (!$game) {

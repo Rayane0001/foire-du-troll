@@ -7,7 +7,7 @@
         <!-- Affichage des erreurs globaux -->
         @if ($errors->any())
             <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-6">
-                <h2 class="text-lg font-bold mb-2">Veuillez corriger les erreurs suivantes :</h2>
+                <h2 class="text-lg font-bold mb-2">Veuillez corriger les erreurs ci-dessous :</h2>
                 <ul class="list-disc list-inside">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -22,14 +22,14 @@
             <!-- Nom -->
             <div class="mb-4">
                 <label for="name" class="block text-lg font-medium text-gray-700">Nom du jeu</label>
-                <input type="text" name="name" id="name" value="{{ old('name') }}" class="w-full px-4 py-2 mt-2 border @error('name') border-red-500 @else border-gray-300 @enderror rounded-lg focus:ring focus:ring-purple-300">
+                <input type="text" name="name" id="name" value="{{ old('name') }}" class="w-full px-4 py-2 mt-2 border @error('name') border-red-500 @else border-gray-300 @enderror rounded-lg focus:ring focus:ring-purple-300" required>
                 @error('name') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
             </div>
 
             <!-- Description -->
             <div class="mb-4">
                 <label for="description" class="block text-lg font-medium text-gray-700">Description</label>
-                <textarea name="description" id="description" rows="4" class="w-full px-4 py-2 mt-2 border @error('description') border-red-500 @else border-gray-300 @enderror rounded-lg focus:ring focus:ring-purple-300">{{ old('description') }}</textarea>
+                <textarea name="description" id="description" rows="4" class="w-full px-4 py-2 mt-2 border @error('description') border-red-500 @else border-gray-300 @enderror rounded-lg focus:ring focus:ring-purple-300" required>{{ old('description') }}</textarea>
                 @error('description') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
             </div>
 
@@ -47,11 +47,25 @@
                 @error('category') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
             </div>
 
+            <!-- Nombre de joueurs -->
+            <div class="mb-4">
+                <label for="number_gamer" class="block text-lg font-medium text-gray-700">Nombre de joueurs</label>
+                <input type="number" name="number_gamer" id="number_gamer" value="{{ old('number_gamer') }}" class="w-full px-4 py-2 mt-2 border @error('number_gamer') border-red-500 @else border-gray-300 @enderror rounded-lg focus:ring focus:ring-purple-300">
+                @error('number_gamer') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+            </div>
+
             <!-- Complexité -->
             <div class="mb-4">
-                <label for="complexity" class="block text-lg font-medium text-gray-700">Complexité (1 à 5)</label>
+                <label for="complexity" class="block text-lg font-medium text-gray-700">Complexité (1 à 4)</label>
                 <input type="number" step="0.1" name="complexity" id="complexity" value="{{ old('complexity') }}" class="w-full px-4 py-2 mt-2 border @error('complexity') border-red-500 @else border-gray-300 @enderror rounded-lg focus:ring focus:ring-purple-300">
                 @error('complexity') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            <!-- Date de publication -->
+            <div class="mb-4">
+                <label for="published_date" class="block text-lg font-medium text-gray-700">Date de publication</label>
+                <input type="date" name="published_date" id="published_date" value="{{ old('published_date') }}" class="w-full px-4 py-2 mt-2 border @error('published_date') border-red-500 @else border-gray-300 @enderror rounded-lg focus:ring focus:ring-purple-300">
+                @error('published_date') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
             </div>
 
             <!-- Image -->
@@ -71,7 +85,9 @@
 
             <!-- Bouton d'envoi -->
             <div class="text-center">
-                <button type="submit" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition duration-300 shadow-md focus:ring focus:ring-green-300">Ajouter le Jeu</button>
+                <button type="submit" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition duration-300 shadow-md focus:ring focus:ring-green-300">
+                    Ajouter le Jeu
+                </button>
             </div>
         </form>
     </div>

@@ -41,9 +41,18 @@
                 <p class="text-lg">
                     <strong class="font-semibold text-blue-600">Date de publication :</strong> {{ \Carbon\Carbon::parse($game['published_date'])->format('d/m/Y') }}
                 </p>
-                <a href="{{ asset($game['video']) }}" target="_blank" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-purple-500 hover:shadow-xl transition duration-300">
-                    Voir la Vidéo
-                </a>
+
+                <!-- Vidéo -->
+                @if ($game['video'])
+                    <div class="mt-4">
+                        <video controls class="w-full h-auto rounded-lg shadow-md">
+                            <source src="{{ asset($game['video']) }}" type="video/mp4">
+                            Votre navigateur ne supporte pas la lecture des vidéos.
+                        </video>
+                    </div>
+                @else
+                    <p class="text-gray-500 italic">Aucune vidéo disponible pour ce jeu.</p>
+                @endif
             </div>
         </div>
     </div>
