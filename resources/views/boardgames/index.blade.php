@@ -22,7 +22,10 @@
             @foreach ($games as $game)
                 <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-2xl transition duration-300 transform hover:scale-105">
                     <!-- Image du jeu -->
-                    <img src="{{ $game['image'] }}" alt="Image de {{ $game['name'] }}" class="h-48 w-full object-cover rounded-lg mb-4">
+                    <img src="{{ $game['image'] }}"
+                         onerror="this.src='{{ asset('images/No_Images.gif') }}';"
+                         alt="Image de {{ $game['name'] }}"
+                         class="h-48 w-full object-cover rounded-lg mb-4">
 
                     <!-- Nom du jeu -->
                     <h2 class="text-2xl font-semibold text-blue-600">{{ $game['name'] }}</h2>
