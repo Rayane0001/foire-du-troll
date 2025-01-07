@@ -39,6 +39,7 @@ class BoardgameController extends Controller
 
     public function store(Request $request)
     {
+        // Validation des champs
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string|max:255',
@@ -52,16 +53,27 @@ class BoardgameController extends Controller
             'video' => 'nullable|file|mimes:mp4,mov,avi|max:20480',
         ]);
 
-        // Upload des fichiers si nécessaire
+        // Vérification de la complexité
+        if ($request->complexity > 4.5) {
+            return redirect()->back()->withErrors(['complexity' => 'La complexité est trop élevée. Veuillez choisir une valeur inférieure ou égale à 4.5.']);
+        }
+
+        // Traitement de l'image
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('images');
+            $data['image'] = $request->file('image')->store('images', 'public');
         }
 
+        // Traitement de la vidéo
         if ($request->hasFile('video')) {
-            $data['video'] = $request->file('video')->store('videos');
+            $data['video'] = $request->file('video')->store('videos', 'public');
         }
 
+        // Envoi des données via le service API
         $game = $this->apiService->createGame($data);
+
+        if (!$game) {
+            return redirect()->back()->withErrors(['error' => 'Une erreur est survenue lors de l\'ajout du jeu.']);
+        }
 
         return redirect()->route('games.index')->with('success', 'Jeu ajouté avec succès!');
     }
@@ -79,6 +91,7 @@ class BoardgameController extends Controller
 
     public function update(Request $request, $id)
     {
+        // Validation des champs
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string|max:255',
@@ -92,15 +105,23 @@ class BoardgameController extends Controller
             'video' => 'nullable|file|mimes:mp4,mov,avi|max:20480',
         ]);
 
-        // Upload des fichiers si nécessaire
+        // Traitement de l'image
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('images');
+            $data['image'] = 'storage/' . $request->file('image')->store('images', 'public');
+        } else {
+            $existingGame = $this->apiService->getGame($id);
+            $data['image'] = $existingGame['image'] ?? 'images/No_Images.gif'; // Conserve l'image actuelle ou par défaut
         }
 
+        // Traitement de la vidéo
         if ($request->hasFile('video')) {
-            $data['video'] = $request->file('video')->store('videos');
+            $data['video'] = 'storage/' . $request->file('video')->store('videos', 'public');
+        } else {
+            $existingGame = $this->apiService->getGame($id);
+            $data['video'] = $existingGame['video'] ?? null; // Conserve la vidéo actuelle ou null
         }
 
+        // Envoi des données via le service API
         $game = $this->apiService->updateGame($id, $data);
 
         if (!$game) {

@@ -12,7 +12,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             <!-- Image -->
             <div class="col-span-1">
-                <img src="{{ asset('images/' . $game['image']) }}"
+                <img src="{{ asset($game['image']) }}"
                      onerror="this.src='{{ asset('images/No_Images.gif') }}';"
                      alt="{{ $game['name'] }}"
                      class="w-full h-auto rounded-lg shadow-md">
@@ -41,7 +41,7 @@
                 <p class="text-lg">
                     <strong class="font-semibold text-blue-600">Date de publication :</strong> {{ \Carbon\Carbon::parse($game['published_date'])->format('d/m/Y') }}
                 </p>
-                <a href="{{ asset('videos/' . $game['video']) }}" target="_blank" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-purple-500 hover:shadow-xl transition duration-300">
+                <a href="{{ asset($game['video']) }}" target="_blank" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-purple-500 hover:shadow-xl transition duration-300">
                     Voir la Vidéo
                 </a>
             </div>
