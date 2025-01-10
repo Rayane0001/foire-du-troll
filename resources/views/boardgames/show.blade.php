@@ -3,6 +3,14 @@
 @section('title', $game['name'])
 
 @section('content')
+
+    <!-- Bouton Ajouter -->
+    <div class="text-right mb-4">
+        <a href="{{ route('games.index') }}" class="bg-yellow-500 text-black px-6 py-3 rounded-lg hover:bg-yellow-400 transition duration-300 transform hover:scale-105 shadow-md">
+            Retour aux jeux
+        </a>
+    </div>
+
     <div class="container mx-auto mt-8 bg-white p-8 rounded-lg shadow-lg">
         <!-- Titre du jeu -->
         <h1 class="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-yellow-500 mb-8">
@@ -12,7 +20,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             <!-- Image -->
             <div class="col-span-1">
-                <img src="{{ asset('images/' . $game['image']) }}"
+                <img src="{{ asset($game['image']) }}"
                      onerror="this.src='{{ asset('images/No_Images.gif') }}';"
                      alt="{{ $game['name'] }}"
                      class="w-full h-auto rounded-lg shadow-md">
@@ -36,14 +44,23 @@
                     <strong class="font-semibold text-blue-600">Durée de jeu :</strong> {{ $game['playing_time'] }} minutes
                 </p>
                 <p class="text-lg">
-                    <strong class="font-semibold text-blue-600">Complexité :</strong> {{ $game['complexity'] }} / 5
+                    <strong class="font-semibold text-blue-600">Complexité :</strong> {{ $game['complexity'] }} / 4
                 </p>
                 <p class="text-lg">
                     <strong class="font-semibold text-blue-600">Date de publication :</strong> {{ \Carbon\Carbon::parse($game['published_date'])->format('d/m/Y') }}
                 </p>
-                <a href="{{ asset('videos/' . $game['video']) }}" target="_blank" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-purple-500 hover:shadow-xl transition duration-300">
-                    Voir la Vidéo
-                </a>
+
+                <!-- Vidéo -->
+                @if ($game['video'])
+                    <div class="mt-4">
+                        <video controls class="w-full h-auto rounded-lg shadow-md">
+                            <source src="{{ asset($game['video']) }}" type="video/mp4">
+                            Votre navigateur ne supporte pas la lecture des vidéos.
+                        </video>
+                    </div>
+                @else
+                    <p class="text-gray-500 italic">Aucune vidéo disponible pour ce jeu.</p>
+                @endif
             </div>
         </div>
     </div>

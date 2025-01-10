@@ -53,7 +53,7 @@
                 <input type="file" name="image" id="image" class="w-full px-4 py-2 mt-2 border border-gray-300 rounded-lg">
                 <small class="text-gray-500">
                     Image actuelle :
-                    <img src="{{ asset('images/' . $game['image']) }}"
+                    <img src="{{ asset($game['image']) }}"
                          onerror="this.src='{{ asset('images/No_Images.gif') }}';"
                          alt="Image actuelle"
                          class="h-12 w-auto inline-block">
@@ -63,7 +63,14 @@
             <div class="mb-4">
                 <label for="video" class="block text-lg font-medium text-gray-700">Vidéo</label>
                 <input type="file" name="video" id="video" class="w-full px-4 py-2 mt-2 border border-gray-300 rounded-lg">
-                <small class="text-gray-500">Vidéo actuelle : {{ $game['video'] }}</small>
+                <small class="text-gray-500">
+                    Vidéo actuelle :
+                    @if ($game['video'])
+                        <a href="{{ asset($game['video']) }}" target="_blank" class="text-blue-500 hover:underline">Voir la vidéo</a>
+                    @else
+                        Aucune vidéo disponible
+                    @endif
+                </small>
             </div>
 
             <div class="mb-4 text-center">

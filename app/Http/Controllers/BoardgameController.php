@@ -39,6 +39,7 @@ class BoardgameController extends Controller
 
     public function store(Request $request)
     {
+        // Validation des champs
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string|max:255',
@@ -46,22 +47,31 @@ class BoardgameController extends Controller
             'price' => 'nullable|numeric|min:0',
             'number_gamer' => 'nullable|integer|min:1',
             'playing_time' => 'nullable|integer|min:1',
-            'complexity' => 'nullable|numeric|min:1|max:5',
+            'complexity' => 'nullable|numeric|min:1|max:4', // Limite fixée à 4
             'published_date' => 'nullable|date',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'video' => 'nullable|file|mimes:mp4,mov,avi|max:20480',
+        ], [
+            'complexity.max' => 'La complexité doit être inférieure ou égale à 4.', // Message personnalisé
         ]);
 
-        // Upload des fichiers si nécessaire
+        // Gestion des fichiers
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('images');
+            $data['image'] = 'storage/' . $request->file('image')->store('images', 'public');
+        } else {
+            $data['image'] = 'images/No_Images.gif';
         }
 
         if ($request->hasFile('video')) {
-            $data['video'] = $request->file('video')->store('videos');
+            $data['video'] = 'storage/' . $request->file('video')->store('videos', 'public');
         }
 
+        // Envoi des données via l'API
         $game = $this->apiService->createGame($data);
+
+        if (!$game) {
+            return redirect()->back()->withErrors(['error' => 'Une erreur est survenue lors de l\'ajout du jeu.']);
+        }
 
         return redirect()->route('games.index')->with('success', 'Jeu ajouté avec succès!');
     }
@@ -79,6 +89,7 @@ class BoardgameController extends Controller
 
     public function update(Request $request, $id)
     {
+        // Validation des champs
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string|max:255',
@@ -92,15 +103,23 @@ class BoardgameController extends Controller
             'video' => 'nullable|file|mimes:mp4,mov,avi|max:20480',
         ]);
 
-        // Upload des fichiers si nécessaire
+        // Traitement de l'image
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('images');
+            $data['image'] = 'storage/' . $request->file('image')->store('images', 'public');
+        } else {
+            $existingGame = $this->apiService->getGame($id);
+            $data['image'] = $existingGame['image'] ?? 'images/No_Images.gif'; // Conserve l'image actuelle ou par défaut
         }
 
+        // Traitement de la vidéo
         if ($request->hasFile('video')) {
-            $data['video'] = $request->file('video')->store('videos');
+            $data['video'] = 'storage/' . $request->file('video')->store('videos', 'public');
+        } else {
+            $existingGame = $this->apiService->getGame($id);
+            $data['video'] = $existingGame['video'] ?? null; // Conserve la vidéo actuelle ou null
         }
 
+        // Envoi des données via le service API
         $game = $this->apiService->updateGame($id, $data);
 
         if (!$game) {
