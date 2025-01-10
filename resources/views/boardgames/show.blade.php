@@ -3,6 +3,14 @@
 @section('title', $game['name'])
 
 @section('content')
+
+    <!-- Bouton Ajouter -->
+    <div class="text-right mb-4">
+        <a href="{{ route('games.index') }}" class="bg-yellow-500 text-black px-6 py-3 rounded-lg hover:bg-yellow-400 transition duration-300 transform hover:scale-105 shadow-md">
+            Retour aux jeux
+        </a>
+    </div>
+
     <div class="container mx-auto mt-8 bg-white p-8 rounded-lg shadow-lg">
         <!-- Titre du jeu -->
         <h1 class="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-yellow-500 mb-8">
@@ -36,7 +44,7 @@
                     <strong class="font-semibold text-blue-600">Durée de jeu :</strong> {{ $game['playing_time'] }} minutes
                 </p>
                 <p class="text-lg">
-                    <strong class="font-semibold text-blue-600">Complexité :</strong> {{ $game['complexity'] }} / 5
+                    <strong class="font-semibold text-blue-600">Complexité :</strong> {{ $game['complexity'] }} / 4
                 </p>
                 <p class="text-lg">
                     <strong class="font-semibold text-blue-600">Date de publication :</strong> {{ \Carbon\Carbon::parse($game['published_date'])->format('d/m/Y') }}

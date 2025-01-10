@@ -54,6 +54,13 @@
                 @error('number_gamer') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
             </div>
 
+            <!-- Nombre de joueurs -->
+            <div class="mb-4">
+                <label for="playing_time" class="block text-lg font-medium text-gray-700">Temps de jeu</label>
+                <input type="number" name="playing_time" id="playing_time" value="{{ old('playing_time') }}" class="w-full px-4 py-2 mt-2 border @error('playing_time') border-red-500 @else border-gray-300 @enderror rounded-lg focus:ring focus:ring-purple-300">
+                @error('playing_time') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+            </div>
+
             <!-- Complexité -->
             <div class="mb-4">
                 <label for="complexity" class="block text-lg font-medium text-gray-700">Complexité (1 à 4)</label>
