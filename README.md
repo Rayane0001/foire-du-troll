@@ -1,45 +1,119 @@
-# La foire du Troll
+# 🎪 La Foire du Troll
 
-![image.png](./image.png)
+> **Laravel web application developed with feature-branch workflow and Agile/Scrum methodology. Built by a joyful team of Laravel developers who are used to working together!**
 
-Nous sommes une joyeuse team de développeurs larvel !  
-Nous avons l'habitude de travailler ensemble !!
+[![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)](https://php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-10.x-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind-3.x-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
-## Membres du projet
+![Project Preview](./image.png)
 
-Les foireux trolleur       | Rôles  
--------------------------- | -----------------  
-@samuel_tittelein         | Chef de projet  
-@theo_delaude             | SCRUM master  
-@clement_goustiaux        | Développeur  
-@rayane_rousseau          | Développeur  
+## 🚀 Quick Start
 
+```bash
+# Clone and setup everything
+git clone https://github.com/Rayane0001/foire-du-troll.git
+cd foire-du-troll
 
-## Methodes de travail
+# Install dependencies and configure
+composer install && npm install
+cp .env.example .env
+php artisan key:generate
 
-### Workflow git :
+# Setup database (SQLite)
+touch database/database.sqlite
 
-Nous choisissons un feature workflow, chaque fonctionnalité est développée dans une branche à part avant d'être fusionnée sur la branche dev.
-Lorsqu'une version du projet est fini, on fusionne dev sur main.
+# Migrate and seed
+php artisan migrate --seed
 
-### Répartition des tâches
+# Build assets and serve
+npm run build && php artisan serve
+```
 
-Les issues sont créées sur gitlab. Les membres du projet choisissent de s'assigner des issues en fonction des besoins et de leur capacité.
-On décide de les assigner ensemble lors des daily scrum meeting.
+**Access:** `http://127.0.0.1:8000`
 
-### Langues utilisées
+### Development Mode
 
-L'**anglais** est la langue utilisée dans le code :  
-- Les noms des variables/méthodes/fonctions/classes/package/...
-- La documentation
+```bash
+# Terminal 1: Laravel server
+php artisan serve
 
-Le **français** est utilisé partout ailleurs. C'est-à-dire :  
-- Le READ_ME
-- Les issues/commentaire sur gitlab/...
-- Les commentaires dans le code
-- L'oral
-- ...
+# Terminal 2: Vite dev server
+npm run dev
+```
 
-## Fonctionnalités
+## 👥 Team
 
-*work in progress*
+| Member | Role |
+|--------|------|
+| **Samuel Tittelein** | Project Manager |
+| **Théo Delaude** | Scrum Master |
+| **Clément Goustiaux** | Developer |
+| **Rayane Rousseau** | Developer |
+
+## 🛠️ Development Workflow
+
+### Git Strategy
+**Feature Branch Workflow** - Each feature developed in dedicated branch before merging to `dev`. Completed versions merged from `dev` to `main`.
+
+### Task Management
+- Issues tracked on GitLab
+- Team members self-assign during daily Scrum meetings
+- Task distribution based on capacity and project needs
+
+### Language Convention
+- **English**: Code (variables, methods, functions, classes, packages), documentation
+- **French**: README, GitLab issues/comments, code comments, communication
+
+## 🏗️ Tech Stack
+
+**Backend:**
+- Laravel 10.x
+- PHP 8.1+
+- SQLite/MySQL/PostgreSQL
+
+**Frontend:**
+- Vite
+- TailwindCSS
+- JavaScript
+
+**Development:**
+- Composer 2.0+
+- Node.js 18.x+
+- NPM 9.x+
+
+## 📈 Project Highlights
+
+✅ **Agile Methodology** - Scrum with daily meetings  
+✅ **Feature Branch Workflow** - Clean version control  
+✅ **Modern Stack** - Laravel + Vite + TailwindCSS  
+✅ **Team Collaboration** - Organized task distribution  
+✅ **Best Practices** - Code standards and documentation
+
+## 🔧 Database Configuration
+
+**SQLite (Default):**
+```env
+DB_CONNECTION=sqlite
+DB_DATABASE=/absolute/path/to/database/database.sqlite
+```
+
+**MySQL:**
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=your_database
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+```
+
+---
+
+<div align="center">
+
+**Developed with Laravel using Agile/Scrum methodology**
+
+[⭐ Star this repository](https://github.com/Rayane0001/foire-du-troll)
+
+</div>
